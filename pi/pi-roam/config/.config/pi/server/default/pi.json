@@ -1,0 +1,5 @@
+{
+  "plugins": {
+    "sources": ["~/projects/dotfiles/pi/pi-roam/plugins/agent-office"]
+  }
+}

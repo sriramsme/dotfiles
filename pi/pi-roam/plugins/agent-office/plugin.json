@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "sri.agent-office",
+	"version": "0.1.0",
+	"title": "Agent Office",
+	"description": "A live pixel-art office for Roam’s coding agents.",
+	"icon": "computer",
+	"requires": ["pi.coding", "pi.sessions"]
+}

@@ -45,4 +45,17 @@ mkdir -p "$HOME/.config/opencode"
 ln -sf "$AGENTS_FILE" "$HOME/.config/opencode/AGENTS.md"
 echo "✓ Opencode → $AGENTS_FILE"
 
+# pi roam
+ROAM_AGENTS="$HOME/.config/pi/AGENTS.md"
+mkdir -p "$HOME/.config/pi" || exit 1
+if [ -e "$ROAM_AGENTS" ] || [ -L "$ROAM_AGENTS" ]; then
+    if [ "$(readlink -f "$ROAM_AGENTS")" != "$(readlink -f "$AGENTS_FILE")" ]; then
+        echo "Error: $ROAM_AGENTS already exists. Move or merge it before running agents-setup." >&2
+        exit 1
+    fi
+else
+    ln -sT "$AGENTS_FILE" "$ROAM_AGENTS" || exit 1
+fi
+echo "✓ Pi Roam → $AGENTS_FILE"
+
 echo "Done!"

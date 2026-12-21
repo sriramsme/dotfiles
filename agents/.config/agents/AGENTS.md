@@ -110,8 +110,9 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## Dotfiles and Reproducible Setup
 
-- Treat `~/projects/dotfiles` as the source of truth for my personal development configuration and reusable personal skills. Inspect its existing layout and setup instructions before making related changes.
-- Edit the dotfiles source and maintain the corresponding Stow package or setup script so the change can be recreated on another machine. Document any required dependencies or manual steps.
+- Treat `~/projects/dotfiles` as the source of truth for my personal dev setup. When asked to build, install, or configure something for a tool I use across projects, ask whether I would want it on a fresh machine. If yes, check the existing dotfiles layout first and put the portable source or setup there from the start, where practical. This includes settings, scripts, extensions, templates, and integrations, not just plugin lists.
+- Keep project dependencies and project-specific setup in the project. Don't add utilities to dotfiles just because you needed them to finish a task.
+- Follow the existing Stow package or setup script conventions so the change can be recreated on another machine. Document any required dependencies or manual steps.
 - Keep reusable personal skills in the dotfiles repo's `.agents/skills/`, exposed through `~/.agents/skills`. Check for an existing relevant skill before creating another. Keep project-specific skills and configuration in their project.
 - Use portable paths and keep secrets, credentials, and machine-specific state outside tracked dotfiles.
 

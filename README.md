@@ -7,6 +7,7 @@ Personal dotfiles for Arch Linux + Hyprland, managed with GNU Stow.
 ```bash
 cd ~/projects/dotfiles
 stow -d ~/projects/dotfiles -t ~ bash profile ghostty nvim tmux starship hypr hyprlock hyprpaper mako waybar bin agents mimeapps
+stow --no-folding -d ~/projects/dotfiles/pi/pi-roam -t ~ config
 ```
 
 ## Packages
@@ -25,23 +26,41 @@ stow -d ~/projects/dotfiles -t ~ bash profile ghostty nvim tmux starship hypr hy
 | `mako` | Notifications config |
 | `waybar` | Status bar config |
 | `bin` | Scripts: `tmux-sessionizer`, `wallpaper-rotate`, `powermenu`, `agents-init`, `agents-setup` |
-| `agents` | Central `AGENTS.md` for Claude Code, Codex, Opencode |
+| `agents` | Central `AGENTS.md` for Claude Code, Codex, Opencode, and Pi Roam |
 | `mimeapps` | Default file associations |
+| `pi/pi-roam/config` | Plugin sources for the default Pi Roam instance |
 
 ## Scripts
 
 - `tmux-sessionizer` — fuzzy find and switch tmux sessions (`Ctrl+f` in nvim/tmux)
 - `wallpaper-rotate` — randomly rotates wallpapers from `~/Pictures/Wallpapers/` hourly
 - `agents-init` — creates `AGENTS.md` + `CLAUDE.md` symlink in a project
-- `agents-setup` — symlinks central `AGENTS.md` to all agent harnesses (run after installing Claude Code, Codex, Opencode)
+- `agents-setup` — symlinks the shared `AGENTS.md` into each supported harness
 
 ## Agent harnesses
 
-After installing Claude Code, Codex and Opencode:
+After installing any of Claude Code, Codex, Opencode, or Pi Roam:
 
 ```bash
 agents-setup
 ```
+
+## Pi Roam plugins
+
+List plugins in `pi/pi-roam/config/.config/pi/server/default/pi.json` under
+`plugins.sources`:
+
+- For a personal plugin, keep its code in `pi/pi-roam/plugins/<name>/` and add
+  its folder path, e.g. `~/projects/dotfiles/pi/pi-roam/plugins/agent-office`.
+- For a third-party plugin, add the source directly, e.g.
+  `npm:@example/roam-plugin@1.2.3` or `git:github.com/example/roam-plugin@<commit>`
+  (use the full commit hash). Don't copy the installed code into `plugins/`.
+  Installing via the UI or CLI doesn't update `pi.json`; list sources in the
+  file if you want them reproduced on another machine.
+
+Run `pi-roam plugin sources` to check their status. Stow only the `config`
+package with `--no-folding`, so only `pi.json` is linked. Roam manages installed
+copies and runtime data outside the repo.
 
 ## Personal skills
 
